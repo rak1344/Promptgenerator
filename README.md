@@ -1,112 +1,84 @@
-# AI Prompt Generator
+# Cutting-Edge AI Prompt Generator
 
-A modern, interactive website that serves as an advanced AI prompt generator. It allows users to input any scenario or subject and generate creative prompts using the Hugging Face Inference API. The application is built with vanilla HTML, CSS, and JavaScript, with a serverless function backend, making it lightweight, fast, and easy to deploy.
+This is a modern, interactive, and visually rich web application that allows users to generate creative AI prompts from their own content or scenarios. Built with a cutting-edge technology stack, it provides a seamless and intuitive user experience, requiring no technical setup from the end-user.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyour-github-username%2Fyour-repo-name&env=HUGGING_FACE_API_KEY&envDescription=Your%20Hugging%20Face%20API%20key%20is%20needed%20to%20power%20the%20prompt%20generation.&project-name=ai-prompt-generator&repository-name=ai-prompt-generator)
+
+*(Note: To use the Deploy button, fork this repository and replace the `repository-url` in the button's link with your fork's URL.)*
 
 ## Features
 
-- **Dynamic Prompt Generation:** Generates creative prompts from any user-provided scenario using the `distilgpt2` model.
-- **API Key Management:** Users can input their own Hugging Face API key, which is securely stored in the browser's local storage.
-- **Save & History:** Save your favorite prompts and view them anytime in the "Saved Prompts" history section.
-- **Client-Side Storage:** Prompt history is persisted in the browser, requiring no database or user accounts.
-- **Copy & Manage:** Easily copy prompts to your clipboard, delete individual saved prompts, or clear the entire history.
-- **Responsive Design:** A clean, user-friendly interface that works on both desktop and mobile devices.
-- **Serverless Backend:** All API requests are proxied through a Netlify serverless function, keeping your API key secure.
+- **Seamless User Experience:** No API keys or technical knowledge required from the end-user.
+- **Modern UI/UX:** A visually appealing, fully responsive interface built with Next.js and Tailwind CSS.
+- **Instant Prompt Generation:** Get AI-generated prompts from your text in seconds.
+- **Backend-Managed APIs:** All interactions with AI models are handled securely by the backend.
+- **Pre-configured API:** Comes ready to use with a pre-configured setup for the Hugging Face API.
+- **Easy to Deploy:** One-click deployment to Vercel.
 
 ## Technology Stack
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
-- **Backend:** Netlify Serverless Functions (Node.js)
-- **AI Model:** Hugging Face Inference API (`distilgpt2`)
+- **Framework:** [Next.js](https://nextjs.org/) (React)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Backend:** [Next.js API Routes](https://nextjs.org/docs/api-routes/introduction)
+- **AI Model:** [Hugging Face Inference API](https://huggingface.co/inference-api) (`distilgpt2`)
+- **Deployment:** [Vercel](https://vercel.com/)
 
 ---
 
-## How to Use
+## Getting Started
 
-1.  **Get a Hugging Face API Key:**
-    - Go to [huggingface.co/join](https://huggingface.co/join) to create a free account.
-    - After signing in, go to your profile settings: `Settings` > `Access Tokens`.
-    - Create a new token with the "read" role.
-    - Copy the generated token.
+To get a local copy up and running, follow these simple steps.
 
-2.  **Add Your API Key to the App:**
-    - Open the AI Prompt Generator website.
-    - Click on the "Settings & Instructions" dropdown.
-    - Paste your API key into the input field and click "Save Key". The key is now saved in your browser for all future sessions.
+### Prerequisites
 
-3.  **Generate Prompts:**
-    - Type a scenario or subject into the text area (e.g., "A post-apocalyptic world where plants have taken over").
-    - Click "Generate Prompts". The result from the AI will appear below.
+- [Node.js](https://nodejs.org/en/) (v18.x or later)
+- `npm` or `yarn`
 
----
+### Installation & Setup
 
-## Local Development
-
-To run this project on your local machine, you will need to use the Netlify CLI to properly simulate the serverless function environment.
-
-1.  **Clone the Repository:**
+1.  **Clone the repository:**
     ```bash
-    git clone <repository_url>
-    cd <repository_directory>
+    git clone https://github.com/your-github-username/your-repo-name.git
+    cd your-repo-name
     ```
 
-2.  **Install Netlify CLI:**
+2.  **Install dependencies:**
     ```bash
-    npm install -g netlify-cli
+    npm install
     ```
 
-3.  **Create an Environment File:**
-    - Create a new file named `.env` in the root of the project.
-    - Add your Hugging Face API key to this file like so:
-      ```
+3.  **Set up environment variables:**
+    - Create a file named `.env.local` in the root of your project.
+    - You need a Hugging Face API key for the application to work.
+        1.  Visit [huggingface.co/join](https://huggingface.co/join) to create a free account.
+        2.  Go to your profile and find "Access Tokens" under "Settings".
+        3.  Create a new token (a "read" role is sufficient).
+    - Add your key to the `.env.local` file:
+      ```env
       HUGGING_FACE_API_KEY=hf_YourSecretApiKeyHere
       ```
-    - The `.gitignore` file is already configured to prevent this file from being committed.
 
-4.  **Run the Development Server:**
+4.  **Run the development server:**
     ```bash
-    netlify dev
+    npm run dev
     ```
-    This command will start a local server, typically at `http://localhost:8888`, which will host the static files and run the serverless function.
+    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ---
 
 ## Deployment
 
-This project is optimized for easy deployment on **Netlify**.
+This project is optimized for a seamless deployment experience on **Vercel**.
 
-### One-Click Deploy (Recommended for Beginners)
+1.  **Fork and Clone:** Fork this repository to your own GitHub account and then clone it.
 
-Once you have forked or created your own public GitHub repository with this code, you can use the button below for a seamless deployment experience.
+2.  **Import Project to Vercel:**
+    - Go to your Vercel dashboard and click "Add New... > Project".
+    - Import the repository you just forked.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=YOUR_GITHUB_REPO_URL_HERE)
+3.  **Configure Environment Variable:**
+    - During the import process, Vercel will ask you to configure environment variables.
+    - Add the `HUGGING_FACE_API_KEY` and paste the key you obtained from Hugging Face.
 
-*Note: You will need to replace `YOUR_GITHUB_REPO_URL_HERE` with the URL of your public GitHub repository.*
-
-### Manual Deployment Steps
-
-1.  **Push to a Git Provider:**
-    - Create a new repository on GitHub, GitLab, or Bitbucket.
-    - Push the project code to your new repository.
-
-2.  **Create a New Site on Netlify:**
-    - Log in to your Netlify account and click "Add new site" > "Import an existing project".
-    - Connect to your Git provider and select the repository.
-
-3.  **Configure Build Settings:**
-    - Netlify will likely auto-detect that you have a `netlify/functions` directory. The build settings can usually be left at their default values.
-    - **Base directory:** (leave blank)
-    - **Build command:** (leave blank)
-    - **Publish directory:** `.` (or the root of your site)
-    - **Functions directory:** `netlify/functions`
-
-4.  **Add Environment Variable:**
-    - This is the most important step for the deployed site to work.
-    - Go to your new site's settings in Netlify: `Site settings` > `Build & deploy` > `Environment`.
-    - Click "Edit variables" and add a new variable:
-      - **Key:** `HUGGING_FACE_API_KEY`
-      - **Value:** `hf_YourSecretApiKeyHere` (paste your actual key here)
-    - Click "Save".
-
-5.  **Deploy:**
-    - Go to the "Deploys" tab and trigger a new deploy if one hasn't started automatically.
-    - Once the deploy is finished, your AI Prompt Generator will be live!
+4.  **Deploy:**
+    - Click "Deploy". Vercel will automatically build and deploy your Next.js application. You'll be provided with a live URL for your project.
