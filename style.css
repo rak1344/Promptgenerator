@@ -1,0 +1,233 @@
+/* --- General Body & Typography --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #f8f9fa;
+    color: #343a40;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* --- Header & Footer --- */
+header, footer {
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #212529;
+    margin-bottom: 0;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+footer p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+/* --- Card Layout --- */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e9ecef;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #343a40;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+/* --- Settings Section --- */
+.settings details {
+    border: 1px dashed #ced4da;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.settings summary {
+    font-weight: 500;
+    cursor: pointer;
+    color: #495057;
+}
+
+.settings-content {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ced4da;
+}
+
+.settings-content p, .settings-content ol {
+    font-size: 0.95rem;
+    color: #495057;
+    line-height: 1.6;
+}
+
+#api-key-input {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+#save-key-btn {
+    padding: 10px 15px;
+    margin-left: 5px;
+    border: 1px solid #28a745;
+    background-color: #28a745;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* --- Prompt Form --- */
+#scenario-input {
+    width: 97%;
+    min-height: 120px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 1rem;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+#generate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#generate-btn:hover {
+    background-color: #0056b3;
+}
+
+/* --- Loader Spinner --- */
+.loader {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #FFF;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    margin-left: 10px;
+}
+
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Results & History --- */
+.placeholder {
+    color: #6c757d;
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.prompt-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.prompt-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.prompt-card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #007bff;
+}
+
+.prompt-card-actions button {
+    background: none;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.prompt-card p {
+    margin: 0;
+    line-height: 1.6;
+    white-space: pre-wrap; /* Preserve whitespace and newlines */
+}
+
+.error-card p {
+    color: #dc3545; /* A standard red for errors */
+    font-weight: 500;
+}
+
+#clear-history-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+    .card {
+        padding: 20px;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    .prompt-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
